@@ -45,8 +45,10 @@ function line(label, amount) {
 
 function showBill() {
   const problem = document.querySelector('#problem');
+  const bill = document.querySelector('#bill');
   problem.hidden = form.checkValidity();
   problem.textContent = problem.hidden ? '' : `We take 1 to ${MAX_PLANTS} plants for 1 to ${MAX_NIGHTS} nights.`;
+  bill.innerHTML = '';
   if (!problem.hidden) return;
 
   const room = findRoom(form.elements.room.value);
@@ -60,7 +62,7 @@ function showBill() {
   const subtotal = roomPrice + checkIn + misting;
   const total = isGroup ? subtotal * (1 - GROUP_DISCOUNT) : subtotal;
 
-  document.querySelector('#bill').innerHTML = html`
+  bill.innerHTML = html`
     ${line(room.name, roomPrice)}
     ${line('Check-in', checkIn)}
     ${misting !== 0 && line('Daily misting', misting)}
