@@ -1,0 +1,16 @@
+{
+  "name": "appwalk-bug-hunt",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A plant hotel with hidden bugs. How many can your AI find?",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/serve.js",
+    "test": "node --test",
+    "card": "node scripts/card.js"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

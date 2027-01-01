@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Logbook | Appwalk Bug Hunt</title>
+    <link rel="icon" href="../favicon.svg" />
+    <link rel="stylesheet" href="../css/hotel.css" />
+    <link rel="stylesheet" href="../css/logbook.css" />
+    <script type="module" src="../js/pages/logbook.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1>Bug Hunt logbook</h1>
+      <p class="lead">Hints when you are stuck, and your score when you are done. Keep this page away from your AI until the hunt is over.</p>
+      <section>
+        <h2>Stuck?</h2>
+        <p>Each bug has two hints and then the solution. They open one by one, and the logbook counts them.</p>
+        <div id="hints"></div>
+      </section>
+      <section>
+        <h2>Done? Count your catch</h2>
+        <p>This shows <strong>every solution</strong> on the floors you played, so finish the hunt first.</p>
+        <form id="floors">
+          <fieldset><legend>I played</legend><div id="floor-list"></div></fieldset>
+          <p><button class="button">Show the solutions</button></p>
+        </form>
+        <form id="catch" hidden>
+          <h3>Tick what your report has</h3>
+          <p>A confirmed problem and one to check count the same.</p>
+          <div id="caught"></div>
+          <h3>Not bugs</h3>
+          <p>These only look like it. If your report calls one a problem, it is a false alarm.</p>
+          <ul id="not-bugs"></ul>
+          <h3>About your hunt</h3>
+          <label>False alarms <input name="alarms" type="number" min="0" value="0" /></label>
+          <label>Real bugs that we did not hide <input name="extra" type="number" min="0" value="0" /></label>
+          <label>Model <input name="model" placeholder="such as gpt-6-luna" /></label>
+          <label>Played with
+            <select name="way"><option>Terminal, API key</option><option>Claude chat</option><option>ChatGPT</option><option>Claude Code</option><option>Another assistant</option></select>
+          </label>
+          <label>Personas and steps <input name="personas" placeholder="such as 5 personas, 25 steps each" /></label>
+          <label>Version of Appwalk <input name="version" placeholder="such as 0.10.2" /></label>
+          <h3>Your result</h3>
+          <pre id="result" tabindex="0"></pre>
+          <p class="actions">
+            <button class="button" type="button" id="copy">Copy</button>
+            <a class="button quiet" href="https://github.com/kubstack/appwalk/discussions">Share it in Discussions</a>
+          </p>
+          <p id="copied" role="status"></p>
+        </form>
+      </section>
+      <section>
+        <h2>Play again</h2>
+        <p>The hotel lives in your browser. This removes your bookings, signs you out and closes the hints.</p>
+        <p><button class="button quiet" id="reset">Start with a fresh hotel</button></p>
+        <p id="fresh" role="status"></p>
+      </section>
+    </main>
+  </body>
+</html>

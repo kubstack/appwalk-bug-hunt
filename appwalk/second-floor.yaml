@@ -1,0 +1,21 @@
+# The same hunt for everybody, so that results can be compared.
+# Run it from the folder you want the report in:
+#   npx @kubstack/appwalk run --config second-floor.yaml --provider openai --model gpt-6-luna
+
+version: 1
+url: https://kubstack.github.io/appwalk-bug-hunt/upstairs/
+maxSteps: 25
+maxConcurrentPersonas: 2
+screenshots: true
+scope: My plants, the part of a hotel for houseplants for signed-in guests, which is the list of stays, a stay with its care note, booking another stay and the download. The house rules say how the hotel works.
+auth:
+  email: olive@leafy-inn.example
+  password: repot-me-gently
+  loginUrl: https://kubstack.github.io/appwalk-bug-hunt/upstairs/sign-in/
+runs:
+  - persona: rosa
+  - persona: theo
+  - persona: talia
+  - persona: blake
+  - persona: iris
+  - persona: ezra

@@ -1,0 +1,13 @@
+fieldset { border: 0; margin: 0 0 18px; padding: 0; }
+legend { font-weight: 600; margin-bottom: 10px; }
+#hints { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 16px; align-items: start; }
+#hints h3 { grid-column: 1 / -1; margin: 18px 0 0; }
+.clue { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; }
+.clue h4 { margin: 0 0 8px; font-size: 1rem; }
+.clue p { margin: 0 0 10px; }
+.clue .button { padding: 7px 16px; font-size: 0.9rem; }
+.clue .open { border-left: 3px solid var(--pot); padding-left: 10px; }
+#catch { max-width: 720px; }
+.caught { display: flex; gap: 12px; align-items: flex-start; font-weight: 400; }
+.caught input { flex: none; width: 24px; height: 24px; margin: 2px 0 0; accent-color: var(--leaf); }
+pre { background: var(--leaf); color: var(--paper); border-radius: 14px; padding: 18px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.95rem; }

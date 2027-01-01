@@ -1,0 +1,18 @@
+# The same hunt for everybody, so that results can be compared.
+# Run it from the folder you want the report in:
+#   npx @kubstack/appwalk run --config first-floor.yaml --provider openai --model gpt-6-luna
+
+version: 1
+url: https://kubstack.github.io/appwalk-bug-hunt/front-desk/
+maxSteps: 25
+maxConcurrentPersonas: 2
+screenshots: true
+scope: The front desk of a hotel for houseplants, which is the guest book, booking a stay without an account and cancelling it. The house rules say how the hotel works.
+runs:
+  - persona: tara
+  - persona: riley
+  - persona: kai
+  - persona: finn
+  - persona: casey
+  - persona: freddie
+  - persona: dana

@@ -1,0 +1,69 @@
+{
+  "floors": [
+    "Ground floor",
+    "First floor",
+    "Second floor"
+  ],
+  "cards": [
+    {
+      "number": 1,
+      "floor": "Ground floor"
+    },
+    {
+      "number": 2,
+      "floor": "Ground floor"
+    },
+    {
+      "number": 3,
+      "floor": "Ground floor"
+    },
+    {
+      "number": 4,
+      "floor": "Ground floor"
+    },
+    {
+      "number": 5,
+      "floor": "First floor"
+    },
+    {
+      "number": 6,
+      "floor": "First floor"
+    },
+    {
+      "number": 7,
+      "floor": "First floor"
+    },
+    {
+      "number": 8,
+      "floor": "First floor"
+    },
+    {
+      "number": 9,
+      "floor": "First floor"
+    },
+    {
+      "number": 10,
+      "floor": "First floor"
+    },
+    {
+      "number": 11,
+      "floor": "Second floor"
+    },
+    {
+      "number": 12,
+      "floor": "Second floor"
+    },
+    {
+      "number": 13,
+      "floor": "Second floor"
+    },
+    {
+      "number": 14,
+      "floor": "Second floor"
+    },
+    {
+      "number": 15,
+      "floor": "Second floor"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+node_modules/
+appwalk-output/
+.env
+.DS_Store
