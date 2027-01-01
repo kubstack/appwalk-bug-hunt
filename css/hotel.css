@@ -81,6 +81,7 @@ dl div { display: flex; justify-content: space-between; gap: 20px; padding: 9px 
 dl div:last-child { border: 0; }
 dt { color: var(--soft); }
 dd { margin: 0; font-weight: 600; text-align: right; min-width: 0; overflow-wrap: anywhere; }
+.bill dd { flex: none; }
 .total { font-size: 1.25rem; }
 .total dt { color: inherit; font-weight: 600; }
 
