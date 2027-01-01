@@ -49,7 +49,7 @@ function showStay() {
   document.querySelector('#no').addEventListener('click', () => sure.close());
   document.querySelector('#yes').addEventListener('click', () => {
     changeStay(stay.id, { status: 'cancelled' });
-    location.assign(link(`front-desk/stay/?id=${stay.id}`));
+    location.assign(link(`front-desk/?cancelled=${stay.id}`));
   });
 }
 

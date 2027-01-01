@@ -11,6 +11,8 @@ import {
   formatPrice,
 } from '../lib/prices.js';
 
+const MAX_NIGHTS = 90;
+
 showPage(
   'Price calculator',
   html`
@@ -18,11 +20,12 @@ showPage(
     <p class="lead">Change anything below, and the bill follows.</p>
     <div class="split">
       <form id="stay">
+        <p class="problem" id="problem" role="alert" hidden></p>
         <label>Room
           <select name="room">${ROOMS.map(({ id, name, rate }) => html`<option value="${id}">${name}, ${formatPrice(rate)} a night</option>`)}</select>
         </label>
         <label>Plants <input name="plants" type="number" min="1" max="${MAX_PLANTS}" value="1" /></label>
-        <label>Nights <input name="nights" type="number" min="1" max="90" value="7" /></label>
+        <label>Nights <input name="nights" type="number" min="1" max="${MAX_NIGHTS}" value="7" /></label>
         <label class="tick"><input name="misting" type="checkbox" /> Daily misting</label>
       </form>
       <section class="bill" aria-labelledby="bill-title">
@@ -41,6 +44,11 @@ function line(label, amount) {
 }
 
 function showBill() {
+  const problem = document.querySelector('#problem');
+  problem.hidden = form.checkValidity();
+  problem.textContent = problem.hidden ? '' : `We take 1 to ${MAX_PLANTS} plants for 1 to ${MAX_NIGHTS} nights.`;
+  if (!problem.hidden) return;
+
   const room = findRoom(form.elements.room.value);
   const plants = parseInt(form.elements.plants.value, 10);
   const nights = parseInt(form.elements.nights.value, 10);

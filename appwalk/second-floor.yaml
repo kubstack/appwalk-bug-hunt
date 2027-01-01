@@ -13,9 +13,15 @@ auth:
   password: repot-me-gently
   loginUrl: https://kubstack.github.io/appwalk-bug-hunt/upstairs/sign-in/
 runs:
-  - persona: rosa
-  - persona: theo
-  - persona: talia
-  - persona: blake
-  - persona: iris
-  - persona: ezra
+  - name: Rosa
+    persona: rosa
+  - name: Theo
+    persona: theo
+  - name: Talia
+    persona: talia
+  - name: Blake
+    persona: blake
+  - name: Iris
+    persona: iris
+  - name: Ezra
+    persona: ezra

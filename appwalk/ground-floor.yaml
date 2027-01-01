@@ -9,8 +9,13 @@ maxConcurrentPersonas: 2
 screenshots: true
 scope: The public pages of a hotel for houseplants, which are the home page, rooms, calculator, house rules and contact.
 runs:
-  - persona: noah
-  - persona: paige
-  - persona: audrey
-  - persona: mia
-  - persona: freddie
+  - name: Noah
+    persona: noah
+  - name: Paige
+    persona: paige
+  - name: Audrey
+    persona: audrey
+  - name: Mia
+    persona: mia
+  - name: Freddie
+    persona: freddie

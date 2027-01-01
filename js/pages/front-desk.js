@@ -3,14 +3,16 @@ import { html } from '../lib/html.js';
 import { link, showPage } from '../lib/layout.js';
 import { findRoom } from '../lib/prices.js';
 import { plural } from '../lib/stay-view.js';
-import { PLACES, listStays } from '../lib/store.js';
+import { PLACES, findStay, listStays } from '../lib/store.js';
 
 const stays = listStays();
+const cancelled = findStay(new URLSearchParams(location.search).get('cancelled'));
 const booked = stays.filter((stay) => stay.status === 'booked');
 
 showPage(
   'Front desk',
   html`
+    ${cancelled?.status === 'cancelled' && html`<p class="notice" role="status">Stay ${cancelled.id} is cancelled. Goodbye, ${cancelled.plant}.</p>`}
     <h1>Front desk</h1>
     <p class="lead">Book a stay or look into the guest book. You need no account here.</p>
     <p class="actions"><a class="button" href="${link('front-desk/book/')}">Book a stay</a></p>
@@ -41,7 +43,7 @@ function showGuests() {
   const wanted = search.elements.name.value.trim().toLowerCase();
   const found = booked.filter((stay) => stay.plant.toLowerCase().startsWith(wanted));
   document.querySelector('#count').textContent = found.length
-    ? `${plural(found.length, 'booking')} listed`
+    ? `Showing ${found.length} of ${plural(stays.length, 'booked stay')}`
     : 'No plant of that name is booked.';
   document.querySelector('#guests').innerHTML = html`${found.map(guestRow)}`;
 }

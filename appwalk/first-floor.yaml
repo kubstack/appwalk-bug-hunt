@@ -9,10 +9,17 @@ maxConcurrentPersonas: 2
 screenshots: true
 scope: The front desk of a hotel for houseplants, which is the guest book, booking a stay without an account and cancelling it. The house rules say how the hotel works.
 runs:
-  - persona: tara
-  - persona: riley
-  - persona: kai
-  - persona: finn
-  - persona: casey
-  - persona: freddie
-  - persona: dana
+  - name: Tara
+    persona: tara
+  - name: Riley
+    persona: riley
+  - name: Kai
+    persona: kai
+  - name: Finn
+    persona: finn
+  - name: Casey
+    persona: casey
+  - name: Freddie
+    persona: freddie
+  - name: Dana
+    persona: dana

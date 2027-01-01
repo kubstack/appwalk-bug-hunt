@@ -15,20 +15,20 @@ showPage(
     <h1>Book a stay</h1>
     <form id="details" novalidate>
       <p class="problem" id="problem" role="alert" tabindex="-1" hidden></p>
-      <label>Name of the plant <input name="plant" autocomplete="off" required /></label>
-      <label>Species <span class="hint">if you know it</span> <input name="species" autocomplete="off" /></label>
-      <label>How many plants <input name="plants" type="number" min="1" max="${MAX_PLANTS}" value="1" /></label>
-      <div class="pair">
-        <label>Arrival <input name="arrival" type="date" value="${addDays(today(), 7)}" /></label>
-        <label>Departure <input name="departure" type="date" value="${addDays(today(), 14)}" /></label>
-      </div>
-      <p class="label">Room</p>
+      <p class="label">Choose a room</p>
       <div class="rooms">
         ${ROOMS.map(
           (room) => html`<div class="room" data-room="${room.id}">
             ${plantPicture(room.plant)}<strong>${room.name}</strong><span>${formatPrice(room.rate)} a night</span>
           </div>`,
         )}
+      </div>
+      <label>Name of the plant <input name="plant" autocomplete="off" required /></label>
+      <label>Species <span class="hint">if you know it</span> <input name="species" autocomplete="off" /></label>
+      <label>How many plants <input name="plants" type="number" min="1" max="${MAX_PLANTS}" value="1" /></label>
+      <div class="pair">
+        <label>Arrival <input name="arrival" type="date" value="${addDays(today(), 7)}" /></label>
+        <label>Departure <input name="departure" type="date" value="${addDays(today(), 14)}" /></label>
       </div>
       <label class="tick"><input name="misting" type="checkbox" /> Daily misting</label>
       <p><button class="button">Continue to summary</button></p>
